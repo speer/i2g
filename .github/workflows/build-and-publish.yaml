@@ -39,31 +39,35 @@ jobs:
     permissions:
       contents: write
     outputs:
-      version: ${{ steps.bump.outputs.version }}
+      version: ${{ steps.release.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Setup cocogitto
-        uses: cocogitto/cocogitto-action@v3
+      # Only feat/fix/breaking commits bump the version; for anything else
+      # (chore, docs, ...) cog exits 0 without creating a tag.
+      - name: Bump version
+        uses: cocogitto/cocogitto-action@v4.2.0
         with:
-          check: false
+          command: bump
+          args: --auto --skip-untracked
           git-user: github-actions[bot]
           git-user-email: github-actions[bot]@users.noreply.github.com
 
-      - name: Bump version
-        id: bump
+      # The action's version output is the latest tag even when nothing was
+      # bumped, so detect a release by a tag pointing at the checked-out commit.
+      - name: Publish tag
+        id: release
         run: |
-          if cog bump --auto --skip-untracked --dry-run 2>&1 | grep -q "No conventional commits"; then
-            echo "No bump required, skipping."
-          else
-            cog bump --auto --skip-untracked
-            VERSION=$(cog get-version 2>/dev/null)
-            echo "Bumped to version $VERSION"
-            echo "version=$VERSION" >> $GITHUB_OUTPUT
+          TAG=$(git tag --points-at HEAD)
+          if [ -n "$TAG" ]; then
+            echo "Released $TAG"
             git push origin --tags
+            echo "version=$TAG" >> "$GITHUB_OUTPUT"
+          else
+            echo "No bump required, skipping."
           fi
 
   build_docker:
