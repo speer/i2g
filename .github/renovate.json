@@ -90,11 +90,12 @@
       "enabled": false
     },
     {
-      "description": "Kubernetes libraries move in lockstep: k8s.io patch releases, controller-runtime and gateway-api are updated together in one PR",
+      "description": "Kubernetes libraries move in lockstep: k8s.io patch releases, controller-runtime and gateway-api are updated together in one PR. Typed fix: so merging it cuts a release (these libraries are compiled into the shipped binary).",
       "matchDatasources": [
         "go"
       ],
       "groupName": "kubernetes go dependencies",
+      "semanticCommitType": "fix",
       "matchPackageNames": [
         "k8s.io/api",
         "k8s.io/apimachinery",
