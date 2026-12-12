@@ -1,6 +1,6 @@
 # The full patch tag (not just 1.26) keeps the toolchain in lockstep with the
 # go directive in go.mod: Renovate groups both patch bumps into one PR.
-FROM golang:1.26.5@sha256:705e964a93a2fd2e75c7d59bb7d781b57e30f12293ffde5175c69229e18fb678 AS build
+FROM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
 
 WORKDIR /src
 
