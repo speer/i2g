@@ -9,8 +9,10 @@
     "renovatebot"
   ],
   "commitBody": "Signed-Off-by: Stefan Peer <stefan@peerweb.it>",
-  "dependencyDashboard": true,
-  "dependencyDashboardTitle": "Renovate Dashboard",
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Renovate Dashboard"
+  },
   "minimumReleaseAge": "1 days",
   "suppressNotifications": [
     "prIgnoreNotification"
@@ -72,7 +74,23 @@
       "groupName": "golang toolchain"
     },
     {
-      "description": "Kubernetes libraries move in lockstep, update them together",
+      "description": "k8s.io minor/major versions are dictated by controller-runtime and gateway-api (a newer k8s.io alone breaks the build, e.g. structured-merge-diff v6/v7). Never bump them on their own; a controller-runtime update brings the matching k8s.io versions via go mod tidy.",
+      "matchDatasources": [
+        "go"
+      ],
+      "matchPackageNames": [
+        "k8s.io/api",
+        "k8s.io/apimachinery",
+        "k8s.io/client-go"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Kubernetes libraries move in lockstep: k8s.io patch releases, controller-runtime and gateway-api are updated together in one PR",
       "matchDatasources": [
         "go"
       ],
@@ -81,7 +99,8 @@
         "k8s.io/api",
         "k8s.io/apimachinery",
         "k8s.io/client-go",
-        "sigs.k8s.io/controller-runtime"
+        "sigs.k8s.io/controller-runtime",
+        "sigs.k8s.io/gateway-api"
       ]
     },
     {
