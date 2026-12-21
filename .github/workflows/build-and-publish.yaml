@@ -49,7 +49,7 @@ jobs:
       # Only feat/fix/breaking commits bump the version; for anything else
       # (chore, docs, ...) cog exits 0 without creating a tag.
       - name: Bump version
-        uses: cocogitto/cocogitto-action@v4.2.0
+        uses: cocogitto/cocogitto-action@v4.1.0
         with:
           command: bump
           args: --auto --skip-untracked
